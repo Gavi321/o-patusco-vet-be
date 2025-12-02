@@ -1,0 +1,19 @@
+testes:
+
+    - não consegue indexar se não auth xxx
+    - é possivel criar registo sem auth xxx
+    - não consegue atualizar um registo se não auth xxx
+    - não consegue apagar um registo se não auth xxx
+    
+    - admin consegue index
+    - admin consegue filtrar por data
+    - admin consegue filtrar por animal
+
+    - vet consegue indexar apenas os seus registos
+    - vet não consegue criar registos
+    - vet consegue editar os seus registos
+    - vet não consegue apagar
+    - vet não consegue editar registos que não os seus
+
+
+    
