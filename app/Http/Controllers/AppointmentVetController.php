@@ -11,9 +11,6 @@ class AppointmentVetController extends Controller
 {
     public function assignAppointmentToVet(Appointment $appointment, AssignVetToAppointmentRequest $request): JsonResponse
     {
-        \Log::info('AppointmentVetController::assignAppointmentToVet called', ['appointment_id' => $appointment->id]);
-
-        // Authorize using the appointment instance (policy expects a User and uses role check)
         $this->authorize('assignVet', $appointment);
 
         $validatedData = $request->validated();

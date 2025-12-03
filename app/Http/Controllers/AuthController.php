@@ -9,9 +9,6 @@ use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
-    /**
-     * Register a new user and return an API token.
-     */
     public function register(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -33,7 +30,6 @@ class AuthController extends Controller
             'password' => Hash::make($request->input('password')),
         ]);
 
-        // Create token (Sanctum)
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
@@ -46,10 +42,6 @@ class AuthController extends Controller
             'token' => $token,
         ], 201);
     }
-
-    /**
-     * Authenticate user and return an API token.
-     */
     public function login(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -74,7 +66,6 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
-        // Create token (Sanctum)
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
@@ -88,9 +79,6 @@ class AuthController extends Controller
         ], 200);
     }
 
-    /**
-     * Return information about the authenticated user.
-     */
     public function self(Request $request)
     {
         $user = $request->user();
@@ -107,9 +95,6 @@ class AuthController extends Controller
         ], 200);
     }
 
-    /**
-     * Revoke the current access token (logout).
-     */
     public function logout(Request $request)
     {
         $user = $request->user();

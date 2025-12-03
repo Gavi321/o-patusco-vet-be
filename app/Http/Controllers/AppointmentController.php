@@ -15,7 +15,6 @@ class AppointmentController extends Controller
 {
     public function __construct()
     {
-        // Apply Sanctum auth to index/show/update/destroy; allow store for guests
         $this->middleware('auth:sanctum')->only(['index', 'show', 'update', 'destroy']);
         $this->authorizeResource(Appointment::class, 'appointment', ['except' => ['store']]);
     }
@@ -70,8 +69,6 @@ class AppointmentController extends Controller
         $this->authorize('update', $appointment);
 
         $validatedData = $this->validateData($request, $appointment->id);
-
-        $validatedData = $request->validated();
 
         $appointment->update($validatedData);
 

@@ -15,6 +15,7 @@ class IndexAppointmentRequest extends FormRequest
             'vet_id' => 'nullable|integer|exists:users,id',
             'dateRange' => 'nullable|string',
             'animalTypes' => 'nullable|string',
+            'page' => 'nullable|string',
         ];
     }
 }

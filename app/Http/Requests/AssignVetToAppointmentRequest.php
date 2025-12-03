@@ -6,9 +6,7 @@ class AssignVetToAppointmentRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // Ensure a user is authenticated and has the admin role.
         $user = $this->user();
-        \Log::info($this->user());
         return $user && isset($user->role) && $user->role === 'admin';
     }
 
